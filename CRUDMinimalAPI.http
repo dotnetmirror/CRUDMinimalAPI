@@ -1,0 +1,39 @@
+@CRUDMinimalAPI_HostAddress = https://localhost:7105
+
+GET {{CRUDMinimalAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+GET {{CRUDMinimalAPI_HostAddress}}/api/cert
+
+###
+
+POST {{CRUDMinimalAPI_HostAddress}}/api/certs
+Content-Type: application/json
+
+{
+  "code": "AWSCDA",
+  "description": "AWS Certified Developer - Associate",
+  "examDate": "2026-02-03"
+}
+
+###
+@code=AWSCDA
+GET {{CRUDMinimalAPI_HostAddress}}/api/certs/{{code}}
+
+###
+@code=AWSCDA
+DELETE {{CRUDMinimalAPI_HostAddress}}/api/certs/{{code}}
+
+###
+
+PUT {{CRUDMinimalAPI_HostAddress}}/api/certs
+Content-Type: application/json
+
+{
+   "code": "AWSCDA",
+  "description": "AWS Certified Developer - Associate V2",
+  "examDate": "2026-02-03"
+}
+
